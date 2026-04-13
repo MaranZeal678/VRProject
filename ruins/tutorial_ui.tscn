@@ -1,0 +1,207 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tutorial_ui.gd" id="1_script"]
+
+[node name="TutorialUI" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="MainContainer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Background" type="ColorRect" parent="MainContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.901961)
+
+[node name="Title" type="Label" parent="MainContainer"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 30.0
+offset_right = 200.0
+offset_bottom = 75.0
+grow_horizontal = 2
+theme_override_font_sizes/font_size = 36
+text = "HOW TO PLAY"
+horizontal_alignment = 1
+
+[node name="ControllerTitle" type="Label" parent="MainContainer"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -200.0
+offset_top = 80.0
+offset_right = 200.0
+offset_bottom = 105.0
+grow_horizontal = 2
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+theme_override_font_sizes/font_size = 18
+text = "Meta Quest 3 Controls"
+horizontal_alignment = 1
+
+[node name="Grid" type="GridContainer" parent="MainContainer"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -350.0
+offset_top = -165.0
+offset_right = 350.0
+offset_bottom = 145.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 30
+theme_override_constants/v_separation = 18
+columns = 2
+
+[node name="LStick" type="Label" parent="MainContainer/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.8, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "LEFT JOYSTICK"
+
+[node name="LStickDesc" type="Label" parent="MainContainer/Grid"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Move (Walk)"
+
+[node name="LTrigger" type="Label" parent="MainContainer/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.8, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "LEFT TRIGGER"
+
+[node name="LTriggerDesc" type="Label" parent="MainContainer/Grid"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Hop (Teleport)"
+
+[node name="RStick" type="Label" parent="MainContainer/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0.8, 1, 1)
+theme_override_font_sizes/font_size = 22
+text = "RIGHT JOYSTICK"
+
+[node name="RStickDesc" type="Label" parent="MainContainer/Grid"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Smooth turn"
+
+[node name="Sep1" type="HSeparator" parent="MainContainer/Grid"]
+layout_mode = 2
+theme_override_styles/separator = null
+
+[node name="Sep1b" type="HSeparator" parent="MainContainer/Grid"]
+layout_mode = 2
+theme_override_styles/separator = null
+
+[node name="BtnA" type="Label" parent="MainContainer/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.4, 0.4, 1)
+theme_override_font_sizes/font_size = 22
+text = "A BUTTON (Right)"
+
+[node name="BtnADesc" type="Label" parent="MainContainer/Grid"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Jump"
+
+[node name="BtnB" type="Label" parent="MainContainer/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
+theme_override_font_sizes/font_size = 22
+text = "B BUTTON (Right)"
+
+[node name="BtnBDesc" type="Label" parent="MainContainer/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.2, 1)
+theme_override_font_sizes/font_size = 22
+text = "Collect item (when near)"
+
+[node name="Sep2" type="HSeparator" parent="MainContainer/Grid"]
+layout_mode = 2
+theme_override_styles/separator = null
+
+[node name="Sep2b" type="HSeparator" parent="MainContainer/Grid"]
+layout_mode = 2
+theme_override_styles/separator = null
+
+[node name="BtnX" type="Label" parent="MainContainer/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 1, 0.4, 1)
+theme_override_font_sizes/font_size = 22
+text = "X BUTTON (Left)"
+
+[node name="BtnXDesc" type="Label" parent="MainContainer/Grid"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Replay (after game over)"
+
+[node name="BtnY" type="Label" parent="MainContainer/Grid"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.4, 1, 0.4, 1)
+theme_override_font_sizes/font_size = 22
+text = "Y BUTTON (Left)"
+
+[node name="BtnYDesc" type="Label" parent="MainContainer/Grid"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "Toggle inventory"
+
+[node name="Objective" type="Label" parent="MainContainer"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = 170.0
+offset_right = 300.0
+offset_bottom = 240.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.9, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "OBJECTIVE: Find and collect all 6 ruins
+treasures before the 5:00 timer runs out!
+Press B when near an object to collect it."
+horizontal_alignment = 1
+
+[node name="TimerLabel" type="Label" parent="MainContainer"]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -100.0
+offset_top = -60.0
+offset_right = 100.0
+offset_bottom = -30.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 1, 1, 0.588235)
+theme_override_font_sizes/font_size = 20
+text = "Starting in 10s..."
+horizontal_alignment = 1

@@ -1,0 +1,30 @@
+[gd_scene load_steps=6 format=3 uid="uid://bf03xm60p5n51"]
+
+[ext_resource type="Script" uid="uid://bfrlpbsqg5lqr" path="res://addons/godot-xr-tools/objects/pickable.gd" id="1_pickable"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_cube"]
+size = Vector3(0.2, 0.2, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gold"]
+albedo_color = Color(1, 0.843137, 0, 1)
+metallic = 1.0
+roughness = 0.2
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_cube"]
+size = Vector3(0.2, 0.2, 0.2)
+
+[node name="Collectible" type="RigidBody3D"]
+collision_layer = 4
+collision_mask = 196615
+freeze_mode = 1
+linear_damp = 10.0
+angular_damp = 10.0
+script = ExtResource("1_pickable")
+
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_cube")
+surface_material_override/0 = SubResource("StandardMaterial3D_gold")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_cube")

@@ -1,0 +1,11 @@
+Model Information:
+* title:	Harp
+* source:	https://sketchfab.com/3d-models/harp-9878240d82ea40548dc056c02a11a555
+* author:	Ehab (https://sketchfab.com/ehabfares)
+
+Model License:
+* license type:	CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)
+* requirements:	Author must be credited. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Harp" (https://sketchfab.com/3d-models/harp-9878240d82ea40548dc056c02a11a555) by Ehab (https://sketchfab.com/ehabfares) licensed under CC-BY-4.0 (http://creativecommons.org/licenses/by/4.0/)

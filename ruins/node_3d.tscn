@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://g3dhsvyr5v3a"]
+
+[ext_resource type="PackedScene" uid="uid://duuuk73x31i5b" path="res://hrusov_castle.glb" id="1_a202f"]
+[ext_resource type="Script" uid="uid://bhof8o0tup6m3" path="res://generate_world_collision.gd" id="1_script"]
+[ext_resource type="PackedScene" uid="uid://vrplayer123" path="res://vr_player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://bf03xm60p5n51" path="res://collectible.tscn" id="3_collectible"]
+[ext_resource type="PackedScene" uid="uid://c7xh8y2p5k4m8" path="res://gold_coin_collectible.tscn" id="4_gold_coin"]
+[ext_resource type="Script" uid="uid://b37c5qieshr4w" path="res://game_manager.gd" id="4_script"]
+[ext_resource type="PackedScene" uid="uid://b8xay001x2v3u" path="res://harp_collectible.tscn" id="5_harp"]
+[ext_resource type="Material" path="res://water_material.tres" id="6_water"]
+[ext_resource type="PackedScene" path="res://dragon_collectible.tscn" id="7_dragon"]
+[ext_resource type="PackedScene" path="res://goblin_collectible.tscn" id="8_goblin"]
+[ext_resource type="PackedScene" path="res://shortsword_collectible.tscn" id="9_sword"]
+[ext_resource type="PackedScene" path="res://tesseract_collectible.tscn" id="10_tesseract"]
+[ext_resource type="PackedScene" path="res://saket_collectible.tscn" id="11_saket"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
+sky_top_color = Color(0.384314, 0.454902, 0.54902, 1)
+sky_horizon_color = Color(0.646275, 0.655686, 0.670588, 1)
+ground_horizon_color = Color(0.646275, 0.655686, 0.670588, 1)
+
+[sub_resource type="Sky" id="Sky_scene"]
+sky_material = SubResource("ProceduralSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_scene"]
+background_mode = 2
+sky = SubResource("Sky_scene")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ocean"]
+size = Vector2(2000, 2000)
+
+[sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_catchall"]
+
+[node name="Node3D" type="Node3D" unique_id=1475062653]
+script = ExtResource("1_script")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=588159985]
+environment = SubResource("Environment_scene")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1928862351]
+transform = Transform3D(-0.866025, -0.433013, 0.25, 0, 0.5, 0.866025, -0.5, 0.75, -0.433013, 0, 0, 0)
+shadow_enabled = true
+
+[node name="Ocean" type="MeshInstance3D" parent="." unique_id=2000000000]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+mesh = SubResource("PlaneMesh_ocean")
+surface_material_override/0 = ExtResource("6_water")
+
+[node name="FallbackFloor" type="StaticBody3D" parent="." unique_id=1400860005]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FallbackFloor" unique_id=1838568485]
+shape = SubResource("WorldBoundaryShape3D_catchall")
+
+[node name="VRPlayer" parent="." unique_id=44796953 instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 25, 0)
+
+[node name="Sketchfab_Scene" parent="." unique_id=941427421 instance=ExtResource("1_a202f")]
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 1.7597785, -0.42229843, 0.2928555)
+
+[node name="Collectible1" parent="." unique_id=985251897 instance=ExtResource("3_collectible")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 50, 8)
+
+[node name="Collectible2" parent="." unique_id=101551055 instance=ExtResource("3_collectible")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 50, -8)
+
+[node name="Collectible3" parent="." unique_id=923202977 instance=ExtResource("3_collectible")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -15, 50, 22)
+
+[node name="GoldCoin" parent="." unique_id=1682255822 instance=ExtResource("4_gold_coin")]
+transform = Transform3D(0.24, 0, 0, 0, 0.24, 0, 0, 0, 0.24, 32.475986, 5.538748, 6)
+
+[node name="Harp" parent="." unique_id=1573453207 instance=ExtResource("5_harp")]
+transform = Transform3D(3, 0, 0, 0, 3, 0, 0, 0, 3, 16.476582, 3.9399457, 37.003613)
+
+[node name="Dragon" parent="." unique_id=700321936 instance=ExtResource("7_dragon")]
+transform = Transform3D(0.24, 0, 0, 0, 0.24, 0, 0, 0, 0.24, 28, 2, 34)
+
+[node name="GoblinArtifact" parent="." unique_id=1730528471 instance=ExtResource("8_goblin")]
+transform = Transform3D(0.24, 0, 0, 0, 0.24, 0, 0, 0, 0.24, -16.332685, 13.018993, 6.579815)
+
+[node name="Shortsword" parent="." unique_id=1232374991 instance=ExtResource("9_sword")]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 20, 14.065173, 4)
+
+[node name="Tesseract" parent="." unique_id=1665272997 instance=ExtResource("10_tesseract")]
+transform = Transform3D(15, 0, 0, 0, 15, 0, 0, 0, 15, 7.3496456, 20.477707, -0.35962105)
+
+[node name="Saket" parent="." unique_id=1122334455 instance=ExtResource("11_saket")]
+transform = Transform3D(0.99294066, 0.11861193, 0, -0.11861193, 0.99294066, 0, 0, 0, 1, 29.683653, 5.1010103, -19.020649)
+
+[node name="GameManager" type="Node" parent="." unique_id=1252145497]
+script = ExtResource("4_script")
+
+[node name="BackgroundMusic" type="AudioStreamPlayer" parent="."]
+autoplay = true

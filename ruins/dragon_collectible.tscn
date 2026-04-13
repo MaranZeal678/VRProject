@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://objective_item.gd" id="1_objective"]
+[ext_resource type="PackedScene" uid="uid://cal36076aa75g" path="res://DowloadsObjects/dragon_with_pearl.glb" id="2_dragon"]
+
+[node name="Dragon" type="Node3D" groups=["objective"]]
+script = ExtResource("1_objective")
+item_name = "dragon"
+
+[node name="Model" parent="." instance=ExtResource("2_dragon")]
+transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.02, 0, 0, 0)

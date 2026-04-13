@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3 uid="uid://b8xay001x2v3u"]
+
+[ext_resource type="Script" path="res://objective_item.gd" id="1_objective"]
+[ext_resource type="PackedScene" path="res://DowloadsObjects/harp/scene.gltf" id="2_harp"]
+
+[node name="Harp" type="Node3D" groups=["objective"]]
+script = ExtResource("1_objective")
+item_name = "harp"
+
+[node name="Model" parent="." instance=ExtResource("2_harp")]
+transform = Transform3D(0.1, 0, 0, 0, 0.1, 0, 0, 0, 0.1, 0, 0, 0)

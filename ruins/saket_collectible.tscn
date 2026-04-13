@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://saketcoll"]
+
+[ext_resource type="Script" path="res://objective_item.gd" id="1_objective"]
+[ext_resource type="Texture2D" path="res://saket/preview.png" id="2_preview"]
+
+[node name="Saket" type="Node3D" groups=["objective"]]
+script = ExtResource("1_objective")
+item_name = "saket"
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+pixel_size = 0.001
+billboard = 1
+shaded = true
+texture = ExtResource("2_preview")

@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://objective_item.gd" id="1_objective"]
+[ext_resource type="PackedScene" uid="uid://bwk7xxn46rji7" path="res://DowloadsObjects/goblin_artifact.glb" id="2_goblin"]
+
+[node name="GoblinArtifact" type="Node3D" groups=["objective"]]
+script = ExtResource("1_objective")
+item_name = "goblin_artifact"
+
+[node name="Model" parent="." instance=ExtResource("2_goblin")]
+transform = Transform3D(0.03, 0, 0, 0, 0.03, 0, 0, 0, 0.03, 0, 0, 0)

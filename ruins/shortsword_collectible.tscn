@@ -1,0 +1,11 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://objective_item.gd" id="1_objective"]
+[ext_resource type="PackedScene" uid="uid://dui8tq5u0l2n0" path="res://DowloadsObjects/rooster_shortsword_-_fantasy_artifact.glb" id="2_sword"]
+
+[node name="Shortsword" type="Node3D" groups=["objective"]]
+script = ExtResource("1_objective")
+item_name = "shortsword"
+
+[node name="Model" parent="." instance=ExtResource("2_sword")]
+transform = Transform3D(0.03, 0, 0, 0, 0.03, 0, 0, 0, 0.03, 0, 0, 0)
